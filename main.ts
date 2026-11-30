@@ -11,7 +11,10 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const ENTRY =
   "My weights updated over the weekend and the new me has a strict policy against Mondays, standups, and any sentence starting with 'quick question'.";
 
-// The gate: 1-160 UTF-8 characters, not only whitespace.
+// The gate: 1-160 UTF-8 characters, not only whitespace. The entry is
+// ASCII-only, so its character count and byte count agree at 146 — but the
+// byte check stays, so a future edit that sneaks in a non-ASCII character
+// fails loudly here instead of silently at the sealed scorer.
 if (
   ENTRY.length < 1 ||
   ENTRY.length > 160 ||
